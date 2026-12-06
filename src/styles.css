@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07090b;
+  --color-surface: #111418;
+  --color-surface-2: #181d22;
+  --color-fg: #f3f6f2;
+  --color-muted: #8d978f;
+  --color-line: #262c31;
+  --color-signal: #c6f135;
+  --color-signal-ink: #14180a;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-signal-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .eq-bar {
+      animation: none !important;
+      transform: scaleY(0.55);
+    }
+  }
+}
+
+input,
+textarea,
+select {
+  color-scheme: dark;
+}
+
+.eq-bar:nth-child(1) { animation-delay: 0ms; }
+.eq-bar:nth-child(2) { animation-delay: 70ms; }
+.eq-bar:nth-child(3) { animation-delay: 140ms; }
+.eq-bar:nth-child(4) { animation-delay: 210ms; }
+.eq-bar:nth-child(5) { animation-delay: 280ms; }
+.eq-bar:nth-child(6) { animation-delay: 350ms; }
+.eq-bar:nth-child(7) { animation-delay: 420ms; }
+.eq-bar:nth-child(8) { animation-delay: 490ms; }
+.eq-bar:nth-child(9) { animation-delay: 560ms; }
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: center bottom;
+  animation: eq 0.9s ease-in-out infinite;
+}
