@@ -10,11 +10,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${APP_NAME} — Irish AI software` },
+      { title: `${APP_NAME} — Irish software` },
       {
         name: "description",
         content:
-          "Futurechat is an Irish software company. We build AI that talks to your customers. ANSR answers the phone, books the job, and emails the brief.",
+          "Futurechat is an Irish software company. ANSR answers the phone, books the job, and emails the brief. LaundryTrack follows every garment from the laundry to the factory.",
       },
       { name: "theme-color", content: "#07090b" },
     ],

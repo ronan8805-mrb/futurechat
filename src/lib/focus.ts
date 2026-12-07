@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-export type StudioFocus = "idle" | "ansr" | "desk" | "bespoke";
+export type StudioFocus = "idle" | "ansr" | "laundry" | "bespoke";
 
 type FocusState = {
   focus: StudioFocus;

@@ -188,7 +188,8 @@ function Sculpture({ reduced }: { reduced: boolean }) {
     if (!rigGroup || !shellGroup) return;
 
     const mobile = state.size.width < 800;
-    const accent = focusRef.current === "idle" ? 0 : focusRef.current === "bespoke" ? 0.35 : 1;
+    const accent =
+      focusRef.current === "idle" ? 0 : focusRef.current === "laundry" ? 0.55 : focusRef.current === "bespoke" ? 0.35 : 1;
     const targetX = mobile ? 0 : 1.28;
     const targetY = mobile ? 1.55 : Math.sin(state.clock.elapsedTime * 0.55) * 0.06;
     const scale = mobile ? 0.58 : 1;

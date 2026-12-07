@@ -25,7 +25,7 @@ export const services: {
 }[] = [
   {
     id: "ansr",
-    kicker: "In the field",
+    kicker: "On the phone",
     name: "ANSR",
     href: "https://www.ansrmycall.com",
     line: "The receptionist that does not leave at six.",
@@ -34,22 +34,22 @@ export const services: {
     external: true,
   },
   {
-    id: "desk",
-    kicker: "In the studio",
-    name: "Desk",
-    href: "#practice",
-    line: "The same brain, on the channels people already use.",
-    body: "Message agents for the questions that never needed a ring — still passed to a person when the tone says they should be.",
-    meta: "How we work",
+    id: "laundry",
+    kicker: "On the floor",
+    name: "LaundryTrack",
+    href: "#laundry",
+    line: "Every garment has a number that is never printed again.",
+    body: "Labels, scans in and out, batches, and the invoice. Built for Mr Bubbles Express — the laundry and the factories it serves.",
+    meta: "In the field",
     external: false,
   },
   {
     id: "bespoke",
     kicker: "In the studio",
-    name: "Bespoke",
+    name: "Your floor",
     href: "#brief",
-    line: "When the desk has rules a product cannot guess.",
-    body: "Private knowledge, your hand-off, your hours. We build the agent around the way the business actually runs.",
+    line: "When the work has rules a product cannot guess.",
+    body: "Private knowledge, your hand-off, your hours, your count. We build the system around the way the business actually runs.",
     meta: "Write a brief",
     external: false,
   },
@@ -133,21 +133,78 @@ export const sampleCall = [
   },
 ];
 
+export const labelParts = [
+  { code: "DROG", mean: "Factory" },
+  { code: "JA", mean: "Jacket" },
+  { code: "XL", mean: "Size" },
+  { code: "20261120", mean: "Made" },
+  { code: "001", mean: "This label" },
+] as const;
+
+export const sampleScans = [
+  {
+    code: "DROG-JA-XL-20261120234352-001",
+    tone: "ok" as const,
+    text: "Saved and counted.",
+  },
+  {
+    code: "DROG-CO-L-20261120234352-014",
+    tone: "ok" as const,
+    text: "Saved and counted.",
+  },
+  {
+    code: "DROG-JA-XL-20261120234352-001",
+    tone: "warn" as const,
+    text: "Already in this batch. Counted once. If it is a different garment, the label is a copy.",
+  },
+  {
+    code: "DROG-JA-M-20261111123534",
+    tone: "bad" as const,
+    text: "Unknown garment. The number was cut short. Scan it again, or type it.",
+  },
+];
+
+export const laundryFacts = [
+  {
+    title: "One number",
+    body: "The barcode, the QR code and the printed text are the same number. A second copy puts that number on two jackets.",
+  },
+  {
+    title: "Direction first",
+    body: "Receiving is garments arriving at the laundry. Sending is garments leaving for the factory. Pick it before the first scan.",
+  },
+  {
+    title: "The batch",
+    body: "Complete Batch is the record the invoice is built from. A scan that never lands in a batch is still on the tablet — save it.",
+  },
+  {
+    title: "Don’t delete",
+    body: "A wrong direction, a wrong size, a spare label: there is a fix for each. Deleting a day needs the admin password, and only for a day that was wrong.",
+  },
+] as const;
+
+export const laundryStack = [
+  { name: "Office PC", line: "LaundryTrack 1.2.0. The only place that prints straight to the label printer, and the automatic backup." },
+  { name: "cab SQUIX", line: "70 × 38 mm labels, through the sensor. A test label has no number, so it cannot make a duplicate." },
+  { name: "Tablet", line: "The web app on the floor. It stays signed in for 30 days from the last time it was used." },
+  { name: "Scanner", line: "A Bluetooth reader. Each barcode arrives like typing, then Enter." },
+] as const;
+
 export const steps = [
   {
     n: "01",
-    title: "Listen",
-    body: "We sit with the real calls. What gets booked, what gets binned, and the sentence that means “get a person”.",
+    title: "Sit with the work",
+    body: "The calls that should have booked, or the garments that left without a scan. We start from the shift, not a template.",
   },
   {
     n: "02",
-    title: "Train",
-    body: "Voice, knowledge, hours, and the hand-off. ANSR, a desk agent, or something that only your floor would recognise.",
+    title: "Build the system",
+    body: "ANSR on the phone. LaundryTrack on the floor. Or the thing only your desk would recognise.",
   },
   {
     n: "03",
-    title: "Go live",
-    body: "A number, a dashboard, a brief in the inbox. Twenty-four hours. If it isn’t right, you walk away.",
+    title: "Leave it running",
+    body: "A number that answers. A label that is never printed twice. Backups while the day is open. Fixes that do not wipe the count.",
   },
 ] as const;
 
@@ -162,5 +219,6 @@ export const trades = [
   "Professional",
   "Property",
   "Hotel",
+  "Laundry",
   "Something else",
 ] as const;

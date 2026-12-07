@@ -11,9 +11,13 @@ import {
 import { HeroCanvas } from "@/components/site/hero-canvas";
 import {
   industries,
+  labelParts,
   languages,
+  laundryFacts,
+  laundryStack,
   plans,
   sampleCall,
+  sampleScans,
   services,
   steps,
   trades,
@@ -68,7 +72,7 @@ function Nav() {
   const links = [
     { href: "#studio", label: "Studio" },
     { href: "#ansr", label: "ANSR" },
-    { href: "#practice", label: "Practice" },
+    { href: "#laundry", label: "LaundryTrack" },
     { href: "#brief", label: "Brief" },
   ];
 
@@ -90,14 +94,8 @@ function Nav() {
           <p className="hidden text-xs tracking-widest text-muted uppercase sm:block">
             <DublinClock />
           </p>
-          <a
-            className={cn(primaryBtn, "hidden sm:inline-flex")}
-            href="https://www.ansrmycall.com/trial"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Night shift
-            <ArrowUpRight className="size-4" aria-hidden />
+          <a className={cn(primaryBtn, "hidden sm:inline-flex")} href="#brief">
+            Write a brief
           </a>
           <button
             type="button"
@@ -142,13 +140,8 @@ function Nav() {
                 {link.label}
               </a>
             ))}
-            <a
-              className={cn(primaryBtn, "mt-2")}
-              href="https://www.ansrmycall.com/trial"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Start the free night shift
+            <a className={cn(primaryBtn, "mt-2")} href="#brief">
+              Write a brief
             </a>
         </nav>
       </div>
@@ -165,21 +158,21 @@ function Hero() {
         <div className="max-w-xl">
           <p className="mb-5 inline-flex items-center gap-2 text-xs font-medium tracking-widest text-muted uppercase">
             <span className="size-1.5 rounded-full bg-signal motion-safe:animate-pulse" />
-            Irish software · AI that picks up
+            Irish software · Dublin
           </p>
           <h1 className="font-display text-5xl leading-none font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            Conversations that never clock off.
+            The phone, and the floor.
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-pretty text-muted">
-            Futurechat builds AI services for desks that live on the phone. ANSR answers, books the
-            job, and emails the brief — while you’re still on the tools.
+            Futurechat builds the software a business actually runs on. ANSR picks up the call.
+            LaundryTrack follows every garment from the laundry to the factory and back.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a className={primaryBtn} href="#ansr">
-              See ANSR
+            <a className={primaryBtn} href="#studio">
+              See the work
             </a>
-            <a className={ghostBtn} href="#brief">
-              Write a brief
+            <a className={ghostBtn} href="#laundry">
+              LaundryTrack
             </a>
           </div>
         </div>
@@ -242,12 +235,12 @@ function Studio() {
         <p className="text-xs font-medium tracking-widest text-signal uppercase">01 — Studio</p>
         <div className="mt-4 grid gap-8 lg:grid-cols-12">
           <h2 className="font-display text-4xl leading-none font-semibold tracking-tight text-balance sm:text-5xl lg:col-span-7">
-            We design the voice. Then we ship it.
+            Two systems in the field. The studio still building.
           </h2>
           <p className="text-lg leading-relaxed text-pretty text-muted lg:col-span-5 lg:pt-2">
-            Futurechat is an Irish software company. The work in the field today is ANSR — a
-            receptionist for salons, trades, clinics, garages, restaurants and anyone whose phone
-            makes the money. The studio keeps building what comes next.
+            Futurechat is an Irish software company. ANSR is the voice on the phone. LaundryTrack
+            is the count on the laundry floor at Mr Bubbles Express. If the work doesn’t fit
+            either, we build the one that does.
           </p>
         </div>
         <ul className="mt-14 grid gap-px bg-line sm:grid-cols-3">
@@ -443,13 +436,191 @@ function Ansr() {
   );
 }
 
+function ScanDemo() {
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [outbound, setOutbound] = useState(false);
+  const done = step >= sampleScans.length - 1;
+  const visible = sampleScans.slice(0, step + 1);
+  const counted = visible.filter((line) => line.tone === "ok").length;
+
+  useEffect(() => {
+    if (!playing) return;
+    if (done) {
+      setPlaying(false);
+      return;
+    }
+    const id = window.setTimeout(() => setStep((value) => value + 1), 1600);
+    return () => window.clearTimeout(id);
+  }, [playing, step, done]);
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
+        <div>
+          <p className="text-xs tracking-widest text-muted uppercase">Sample batch · not the live floor</p>
+          <p className="mt-1 text-sm font-medium">{outbound ? "Sending (OUT)" : "Receiving (IN)"}</p>
+        </div>
+        <div className="flex rounded-full border border-line p-1">
+          <button
+            type="button"
+            aria-pressed={!outbound}
+            className={cn(
+              tap,
+              "min-h-11 rounded-full px-3 text-sm",
+              outbound ? "text-muted" : "bg-signal font-semibold text-signal-ink",
+            )}
+            onClick={() => setOutbound(false)}
+          >
+            In
+          </button>
+          <button
+            type="button"
+            aria-pressed={outbound}
+            className={cn(
+              tap,
+              "min-h-11 rounded-full px-3 text-sm",
+              outbound ? "bg-signal font-semibold text-signal-ink" : "text-muted",
+            )}
+            onClick={() => setOutbound(true)}
+          >
+            Out
+          </button>
+        </div>
+      </div>
+      <ul className="flex min-h-80 flex-col gap-2 px-4 py-5 sm:px-5" aria-live="polite">
+        {visible.map((line, index) => (
+          <li
+            key={`${line.code}-${index}`}
+            className={cn(
+              "rounded-xl px-4 py-3",
+              line.tone === "bad" ? "bg-fg text-bg" : line.tone === "warn" ? "bg-surface-2" : "bg-bg",
+            )}
+          >
+            <p className="font-display text-sm font-semibold tracking-tight break-all">{line.code}</p>
+            <p className={cn("mt-1 text-sm leading-relaxed", line.tone === "bad" ? "text-bg/80" : "text-muted")}>
+              {line.tone === "ok"
+                ? `Scanned ${outbound ? "OUT" : "IN"} at the laundry. ${line.text}`
+                : line.text}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <div className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-3 sm:px-5">
+        <button
+          type="button"
+          className={ghostBtn}
+          onClick={() => {
+            if (done && !playing) {
+              setStep(0);
+              setPlaying(true);
+              return;
+            }
+            setPlaying((value) => !value);
+          }}
+        >
+          <PlayGlyph playing={playing && !done} />
+          {playing && !done ? "Pause" : done ? "Scan again" : "Scan the load"}
+        </button>
+        <p className="text-xs text-muted">
+          {done && !playing
+            ? `${counted} counted. Complete the batch before the van leaves.`
+            : "Direction first. Then the garment. Yellow and red get dealt with now."}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function Laundry() {
+  return (
+    <section id="laundry" className="scroll-mt-20 border-t border-line py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <p className="text-xs font-medium tracking-widest text-signal uppercase">03 — LaundryTrack</p>
+        <div className="mt-4 grid gap-8 lg:grid-cols-12">
+          <h2 className="font-display text-4xl leading-none font-semibold tracking-tight text-balance sm:text-5xl lg:col-span-7">
+            One number. One garment. Counted once.
+          </h2>
+          <p className="text-lg leading-relaxed text-pretty text-muted lg:col-span-5">
+            LaundryTrack is how Mr Bubbles Express follows every garment between the laundry and
+            the factories. A heat-pressed label. A scan when it arrives. A scan when it leaves.
+            The batch is what gets invoiced.
+          </p>
+        </div>
+
+        <ol className="mt-10 flex flex-wrap gap-2" aria-label="How a label number is built">
+          {labelParts.map((part) => (
+            <li key={part.mean} className="min-w-28 flex-1 border border-line bg-surface px-4 py-3">
+              <p className="font-display text-lg font-semibold tracking-tight">{part.code}</p>
+              <p className="mt-1 text-xs tracking-widest text-muted uppercase">{part.mean}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 text-sm text-muted">
+          Jacket is JA. Coverall is CO. Sizes run XS to 5XL. White, red, green, grey. The same
+          number is on the barcode, the QR code, and the print.
+        </p>
+
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <ul className="grid gap-px bg-line">
+              {laundryFacts.map((fact) => (
+                <li key={fact.title} className="bg-bg p-5">
+                  <h3 className="font-display text-xl font-semibold">{fact.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{fact.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-7">
+            <ScanDemo />
+          </div>
+        </div>
+
+        <ul className="mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {laundryStack.map((item) => (
+            <li key={item.name} className="bg-bg p-5">
+              <h3 className="font-medium">{item.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{item.line}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-12 grid gap-6 border border-line bg-surface p-6 sm:grid-cols-3 sm:p-8">
+          <div>
+            <p className="text-xs tracking-widest text-muted uppercase">Reports</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              By date, by batch, by garment. Received and sent, split by colour, type and size.
+              Tap a box and every label number is there.
+            </p>
+          </div>
+          <div>
+            <p className="text-xs tracking-widest text-muted uppercase">If it goes quiet</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Missing lists garments in use with no scan for 28 days. Find it and scan it, mark it
+              found, or write it off. A later scan brings it back.
+            </p>
+          </div>
+          <div>
+            <p className="text-xs tracking-widest text-muted uppercase">The copy</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              While the Windows app is open and signed in, a full backup lands on the PC every
+              three hours. Once a week, that copy goes to a stick or a drive.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Practice() {
   return (
     <section id="practice" className="scroll-mt-20 border-t border-line py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <p className="text-xs font-medium tracking-widest text-signal uppercase">03 — Practice</p>
+        <p className="text-xs font-medium tracking-widest text-signal uppercase">04 — Practice</p>
         <h2 className="mt-4 max-w-2xl font-display text-4xl leading-none font-semibold tracking-tight text-balance sm:text-5xl">
-          Same number. A different night shift.
+          The shift decides the software.
         </h2>
         <ol className="mt-12 grid gap-10 md:grid-cols-3">
           {steps.map((step) => (
@@ -461,7 +632,7 @@ function Practice() {
           ))}
         </ol>
         <div className="mt-16">
-          <h3 className="text-xs font-medium tracking-widest text-muted uppercase">Where the phone makes the money</h3>
+          <h3 className="text-xs font-medium tracking-widest text-muted uppercase">Where ANSR picks up</h3>
           <ul className="mt-6 grid grid-cols-2 gap-px bg-line md:grid-cols-5">
             {industries.map((industry) => (
               <li key={industry.name} className="bg-bg p-4 sm:p-5">
@@ -473,9 +644,9 @@ function Practice() {
         </div>
         <blockquote className="mt-16 max-w-3xl">
           <p className="font-display text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
-            “They rang. You were on a roof. Voicemail doesn’t book work.”
+            “They rang while you were on a roof. A jacket left without a scan. The work still has to be counted.”
           </p>
-          <footer className="mt-4 text-sm text-muted">ANSR · the line Futurechat ships</footer>
+          <footer className="mt-4 text-sm text-muted">Futurechat · ANSR and LaundryTrack</footer>
         </blockquote>
       </div>
     </section>
@@ -498,8 +669,8 @@ function Brief() {
     "Futurechat brief",
     `Name: ${name.trim() || "—"}`,
     `Business: ${business.trim() || "—"}`,
-    `Desk: ${trade}`,
-    `Need: ${need === "ansr" ? "ANSR" : need === "desk" ? "Desk agent" : "Bespoke"}`,
+    `Work: ${trade}`,
+    `Need: ${need === "ansr" ? "ANSR" : need === "laundry" ? "LaundryTrack" : "Something for our floor"}`,
     `Note: ${note.trim() || "—"}`,
   ].join("\n");
 
@@ -523,13 +694,14 @@ function Brief() {
     <section id="brief" className="scroll-mt-20 border-t border-line py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="text-xs font-medium tracking-widest text-signal uppercase">04 — Brief</p>
+          <p className="text-xs font-medium tracking-widest text-signal uppercase">05 — Brief</p>
           <h2 className="mt-4 font-display text-4xl leading-none font-semibold tracking-tight text-balance sm:text-5xl">
-            Stop letting the phone ring out.
+            Tell us which shift is slipping.
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-pretty text-muted">
-            Twenty-four hours. If it isn’t right, walk away. If it is, keep the number. The live
-            trial sits on ANSR. This page only helps you write the brief — nothing is sent.
+            The phone, the laundry floor, or a job that is neither. ANSR has a live night-shift
+            trial. LaundryTrack is already running at Mr Bubbles Express. This page only helps you
+            write the brief — nothing is sent.
           </p>
           <a
             className={cn(primaryBtn, "mt-8")}
@@ -565,7 +737,7 @@ function Brief() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="grid gap-2 text-xs tracking-widest text-muted uppercase">
-              Desk
+              Work
               <select className={field} value={trade} onChange={(event) => setTrade(event.target.value as (typeof trades)[number])}>
                 {trades.map((item) => (
                   <option key={item}>{item}</option>
@@ -580,8 +752,8 @@ function Brief() {
                 onChange={(event) => setNeed(event.target.value as Exclude<StudioFocus, "idle">)}
               >
                 <option value="ansr">ANSR — the phone</option>
-                <option value="desk">Desk — messages</option>
-                <option value="bespoke">Bespoke — your rules</option>
+                <option value="laundry">LaundryTrack — garments</option>
+                <option value="bespoke">Something for our floor</option>
               </select>
             </label>
           </div>
@@ -591,7 +763,7 @@ function Brief() {
               className={cn(field, "min-h-28 resize-y py-3")}
               value={note}
               onChange={(event) => setNote(event.target.value)}
-              placeholder="Hours, languages, what a good call sounds like."
+              placeholder="Hours, languages, or how a garment should move."
             />
           </label>
           <pre className="overflow-x-auto rounded-xl border border-line bg-bg p-4 text-sm leading-relaxed break-words whitespace-pre-wrap text-fg">
@@ -622,7 +794,7 @@ function Footer() {
             <span className="font-display text-sm font-semibold tracking-tight">FUTURECHAT</span>
           </div>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-            Irish software for conversations that don’t sleep. ANSR lives at ansrmycall.com.
+            Irish software. ANSR on the phone. LaundryTrack on the laundry floor.
           </p>
         </div>
         <div className="flex flex-col gap-2 text-sm sm:items-end">
@@ -630,8 +802,8 @@ function Footer() {
             ansrmycall.com
             <ArrowUpRight className="size-4" aria-hidden />
           </a>
-          <a className="inline-flex min-h-11 items-center" href="#top">
-            Back to the signal
+          <a className="inline-flex min-h-11 items-center" href="#laundry">
+            LaundryTrack
           </a>
           <p className="text-xs tracking-widest text-muted uppercase">Dublin · GDPR-minded</p>
         </div>
@@ -654,6 +826,7 @@ export function Home() {
       <Languages />
       <Studio />
       <Ansr />
+      <Laundry />
       <Practice />
       <Brief />
       <Footer />
