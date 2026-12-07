@@ -39,7 +39,7 @@ export const services: {
     name: "LaundryTrack",
     href: "#laundry",
     line: "Every garment has a number that is never printed again.",
-    body: "Labels, scans in and out, batches, and the invoice. Built for Mr Bubbles Express — the laundry and the factories it serves.",
+    body: "Labels, scans in and out, batches, and the invoice. For any laundry that moves garments to factories and needs each one counted once.",
     meta: "In the field",
     external: false,
   },
@@ -134,7 +134,7 @@ export const sampleCall = [
 ];
 
 export const labelParts = [
-  { code: "DROG", mean: "Factory" },
+  { code: "MILL", mean: "Factory" },
   { code: "JA", mean: "Jacket" },
   { code: "XL", mean: "Size" },
   { code: "20261120", mean: "Made" },
@@ -143,22 +143,22 @@ export const labelParts = [
 
 export const sampleScans = [
   {
-    code: "DROG-JA-XL-20261120234352-001",
+    code: "MILL-JA-XL-20261120234352-001",
     tone: "ok" as const,
     text: "Saved and counted.",
   },
   {
-    code: "DROG-CO-L-20261120234352-014",
+    code: "MILL-CO-L-20261120234352-014",
     tone: "ok" as const,
     text: "Saved and counted.",
   },
   {
-    code: "DROG-JA-XL-20261120234352-001",
+    code: "MILL-JA-XL-20261120234352-001",
     tone: "warn" as const,
     text: "Already in this batch. Counted once. If it is a different garment, the label is a copy.",
   },
   {
-    code: "DROG-JA-M-20261111123534",
+    code: "MILL-JA-M-20261111123534",
     tone: "bad" as const,
     text: "Unknown garment. The number was cut short. Scan it again, or type it.",
   },

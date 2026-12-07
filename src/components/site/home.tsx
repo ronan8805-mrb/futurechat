@@ -239,7 +239,7 @@ function Studio() {
           </h2>
           <p className="text-lg leading-relaxed text-pretty text-muted lg:col-span-5 lg:pt-2">
             Futurechat is an Irish software company. ANSR is the voice on the phone. LaundryTrack
-            is the count on the laundry floor at Mr Bubbles Express. If the work doesn’t fit
+            is the count on any laundry floor that sends garments out and needs them back. If the work doesn’t fit
             either, we build the one that does.
           </p>
         </div>
@@ -542,8 +542,8 @@ function Laundry() {
             One number. One garment. Counted once.
           </h2>
           <p className="text-lg leading-relaxed text-pretty text-muted lg:col-span-5">
-            LaundryTrack is how Mr Bubbles Express follows every garment between the laundry and
-            the factories. A heat-pressed label. A scan when it arrives. A scan when it leaves.
+            LaundryTrack follows every garment between a laundry and the factories it serves. Any
+            company can run it. A heat-pressed label. A scan when it arrives. A scan when it leaves.
             The batch is what gets invoiced.
           </p>
         </div>
@@ -700,8 +700,8 @@ function Brief() {
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-pretty text-muted">
             The phone, the laundry floor, or a job that is neither. ANSR has a live night-shift
-            trial. LaundryTrack is already running at Mr Bubbles Express. This page only helps you
-            write the brief — nothing is sent.
+            trial. LaundryTrack is the garment system we offer to any company. This page only helps
+            you write the brief — nothing is sent.
           </p>
           <a
             className={cn(primaryBtn, "mt-8")}
